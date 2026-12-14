@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" id="vector">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only dark">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#100d29">
+<title>Vector Rush · Pocket Arcade</title>
+<link rel="icon" href="./alien.svg">
+<link rel="stylesheet" href="./rush.css">
+<script type="module" src="./rush.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true">
+  <symbol id="burst" viewBox="0 0 40 40"><path d="M20 2l3.7 11.4L33 7l-6.4 9.3L38 20l-11.4 3.7L33 33l-9.3-6.4L20 38l-3.7-11.4L7 33l6.4-9.3L2 20l11.4-3.7L7 7l9.3 6.4z" fill="currentColor"/></symbol>
+  <symbol id="pad" viewBox="0 0 64 64"><path d="M27 9l5-5 5 5M27 55l5 5 5-5M9 27l-5 5 5 5M55 27l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.7"/><circle cx="32" cy="32" r="12" fill="currentColor"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M5 12h15" stroke="currentColor" stroke-width="2.4" fill="none"/></symbol>
+</svg>
+<main id="stage" data-mode="ready">
+  <canvas id="sky" aria-label="Steer the swift through falling rocks and collect green shards"></canvas>
+  <div id="hud">
+    <div id="top">
+      <div class="zone"><span id="level"></span><span id="name"></span></div>
+      <div id="distance"><span id="meters">0</span><small>m</small></div>
+      <button class="circle" id="pause" aria-label="Pause game"><svg><use href="#bars"/></svg></button>
+    </div>
+    <div class="line"><div id="progress"></div></div>
+    <div id="power"><div id="shards" aria-label="Shards"></div><span id="powerText">0 / 5</span></div>
+    <div id="target"></div>
+  </div>
+  <div id="message" aria-live="polite"></div>
+  <div id="bottom">
+    <div id="pad"><svg><use href="#pad"/></svg></div>
+    <div id="foot">
+      <div id="cells"><b></b><b></b><b></b></div>
+      <button id="puff" aria-label="Puff to repel rocks"><svg><use href="#burst"/></svg>PUFF</button>
+    </div>
+  </div>
+  <div id="ready">
+    <h1>Vector <em>Rush</em></h1>
+    <div id="instruction">Drag to fly</div>
+    <p>Collect 5 <i></i> for a rush</p>
+  </div>
+  <a href="../puff.html" id="back"><svg><use href="#arrow"/></svg>Arcade</a>
+  <section id="shade" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="heading">
+      <div class="eyebrow">Vector Rush <span>/ V2</span></div>
+      <h2 id="heading"></h2>
+      <div id="details"></div>
+      <div id="goal"></div>
+      <div class="line"><div id="summary"></div></div>
+      <div id="tips">Drag anywhere to steer. Hit Puff to knock rocks away. Stay above the bottom edge. Five shards trigger a rush and refill your puffs.</div>
+      <button id="again">Resume</button>
+      <a href="../puff.html" id="leave"><svg><use href="#arrow"/></svg>Arcade</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>
