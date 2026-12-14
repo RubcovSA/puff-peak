@@ -1,0 +1,93 @@
+<!doctype html>
+<html id="puff-peak" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="only light">
+  <meta name="darkreader-lock">
+  <title>Puff Peak</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#008bde">
+  <meta name="description" content="Dodge falling boulders and puff your way through rockfalls. How high can you fly?">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="./puff/icon.png">
+  <link rel="icon" href="./puff/icon.png">
+  <link rel="preload" href="./puff/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./puff/style.css">
+  <script type="module" src="./puff/game.js"></script>
+</head>
+<body>
+<svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="cup" viewBox="0 0 40 40">
+    <g stroke="#713821" stroke-width="1.6" stroke-linejoin="round">
+      <path fill="#ffbd15" fill-rule="evenodd" d="M12 7H2Q1 23 16 23V19Q6 19 6 11H12Z M28 7H38Q39 23 24 23V19Q34 19 34 11H28Z"/>
+      <path fill="#ffaf11" d="M17 21H23V27L29 32H11L17 27Z"/>
+      <path fill="#ffda22" d="M9 5H31L29 16Q27 25 20 25Q13 25 11 16Z"/>
+      <path fill="#ffbb0e" d="M9 3H31Q34 5 31 7H9Q6 5 9 3ZM10 31H30L32 36H8Z"/>
+    </g>
+    <path fill="#fffbd2" d="M20 8L22 12L27 13L23 16L24 21L20 18L16 21L17 16L13 13L18 12Z"/>
+    <path stroke="#fff" stroke-width="2" stroke-linecap="round" d="M10 5H20M12 33H17"/>
+  </symbol>
+  <symbol id="sound" viewBox="0 0 32 32">
+    <path fill="currentColor" d="M4 11H9L16 5Q18 4 18 7V25Q18 28 16 27L9 21H4Q2 21 2 19V13Q2 11 4 11"/>
+    <path d="M22 11Q26 16 22 21M26 7Q33 16 26 25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.9"/>
+  </symbol>
+  <symbol id="muted" viewBox="0 0 32 32">
+    <path fill="currentColor" d="M4 11H9L16 5Q18 4 18 7V25Q18 28 16 27L9 21H4Q2 21 2 19V13Q2 11 4 11"/>
+    <path d="M22 12L30 20M22 20L30 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 40 40">
+    <path d="M7 7Q7 1 13 4L34 16Q40 20 34 24L13 36Q7 39 7 33Z" fill="currentColor" stroke="#126244" stroke-linejoin="round" stroke-width="2.4"/>
+  </symbol>
+  <symbol id="pause" viewBox="0 0 32 32"><path stroke="currentColor" stroke-width="7" stroke-linecap="round" d="M10 7V25M22 7V25"/></symbol>
+  <symbol id="close" viewBox="0 0 32 32"><path stroke="currentColor" stroke-width="5.6" stroke-linecap="round" d="M8 8L24 24M24 8L8 24"/></symbol>
+  <symbol id="arrows" viewBox="0 0 64 64">
+    <g stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M26 10L32 4L38 10M26 54L32 60L38 54M10 26L4 32L10 38M54 26L60 32L54 38"/>
+    </g><circle cx="32" cy="32" r="12" fill="currentColor"/>
+  </symbol>
+  <symbol id="boom" viewBox="0 0 64 64">
+    <path d="M32 3L38 19L53 11L47 27L62 32L47 38L53 53L38 46L32 61L26 46L10 53L17 38L2 32L17 27L10 11L26 19Z" stroke="#a04216" stroke-width="3.4" fill="white" stroke-linejoin="round"/>
+    <circle cx="32" cy="32" r="9" fill="#ffb519"/>
+  </symbol>
+</svg>
+<main id="app" data-screen="home">
+  <div id="scenery"></div>
+  <canvas id="world" aria-label="Puff Peak flying game"></canvas>
+  <div id="hud">
+    <div id="record"><svg><use href="#cup"/></svg><span>BEST</span><b id="best">0 m</b></div>
+    <div id="altitude" hidden><span id="score">0</span><small>m</small></div>
+    <button class="round" id="audio" aria-label="Mute sound"><svg><use href="#sound"/></svg></button>
+    <button class="round" id="hold" aria-label="Pause game" hidden><svg><use href="#pause"/></svg></button>
+  </div>
+  <section id="home" aria-label="Puff Peak">
+    <h1><img alt="Puff Peak" src="./puff/title.webp" draggable="false" fetchpriority="high"></h1>
+    <div id="actions">
+      <button class="primary" id="launch"><svg><use href="#play"/></svg>PLAY</button>
+      <button id="how" class="secondary"><i>?</i> How to play</button>
+    </div>
+  </section>
+  <div id="controls" hidden>
+    <div id="joystick"><svg><use href="#arrows"/></svg></div>
+    <div id="hint">Drag anywhere to steer</div>
+    <button id="puff" aria-label="Puff to blast rocks"><svg><use href="#boom"/></svg>PUFF</button>
+    <div id="charges" aria-label="Puffs remaining"><b></b><b></b><b></b></div>
+  </div>
+  <section id="overlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
+      <button id="dismiss" class="round" aria-label="Close"><svg><use href="#close"/></svg></button>
+      <h2 id="heading"></h2>
+      <div id="guide">
+        <div><svg><use href="#arrows"/></svg><span><strong>Fly up</strong>Drag anywhere to steer. Keep above the bottom edge!</span></div>
+        <div><svg><use href="#boom"/></svg><span><strong>Break through</strong>Tap Puff to blast rocks away. Chain three puffs, then let them refill.</span></div>
+        <div><svg><use href="#cup"/></svg><span><strong>Climb higher</strong>Dodge the rockfalls and beat your best altitude.</span></div>
+        <p class="keys">Arrow keys or WASD to fly · Space to puff</p>
+      </div>
+      <div id="results"><div id="ribbon">NEW BEST!</div><div id="meters"></div><div id="previous"></div></div>
+      <button id="proceed" class="primary"><svg><use href="#play"/></svg><span>PLAY</span></button>
+      <button id="menu" class="secondary">Main menu</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
