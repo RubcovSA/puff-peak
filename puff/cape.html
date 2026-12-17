@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101517">
+<meta name="darkreader-lock">
+<title>Cape Run · Pocket Arcade</title>
+<link rel="icon" href="./alien.svg">
+<link rel="stylesheet" href="./race.css">
+<script type="module" src="./race.js"></script>
+</head>
+<body data-route="cape" data-mode="loading">
+<canvas id="scene" aria-label="Cape Run racing circuit"></canvas>
+<div class="shade"></div>
+<header>
+<a href="../puff.html" class="pill"><span>‹</span> Arcade</a>
+<div id="top"><div id="section"></div><div id="progress"><b></b></div><div id="remaining"></div></div>
+<nav>
+<button id="sound" aria-label="Toggle audio"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="speaker" d="M15.5 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></button>
+<button id="cam" aria-label="Change camera"><svg viewBox="0 0 24 24"><path d="M3 7h5l1-3h6l1 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button hidden id="skip" aria-label="End replay">■</button>
+<button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></button>
+</nav>
+</header>
+<div id="loading"><i></i><b>Cape Run</b><span id="status">Preparing the coast…</span><button id="reload" hidden>Reload</button></div>
+<div id="hud" hidden>
+<div id="time"><b id="timer">0:00.000</b><small id="delta"></small></div>
+<div id="speed"><b id="mph"></b><span>KM/H</span><em id="gear"></em><div><i id="revs"></i></div></div>
+<canvas id="map" width="280" height="360" aria-label="Route map"></canvas>
+<div id="note"></div>
+</div>
+<div id="pads" hidden>
+<div id="steering"><span>‹</span><i></i><span>›</span></div>
+<div id="pedals"><button id="brake" aria-label="Brake">Brake</button><button id="gas" aria-label="Accelerate">Gas</button></div>
+</div>
+<footer id="panel" hidden>
+<div class="copy"><div class="kicker"><i></i><span id="stage"></span></div>
+<h1 id="title"></h1><p id="detail"></p><div id="splits"></div></div>
+<div class="actions">
+<button id="go">Start run <span>→</span></button>
+<button id="replay" hidden>Watch replay</button>
+<button id="again" hidden>Restart</button>
+<a id="other"></a>
+</div>
+</footer>
+<div id="credits"><a href="./licenses.txt" target="_blank">Credits</a><span id="osm" hidden> · © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> · <a href="./atlantic.json" target="_blank">ODbL data</a> · Mapzen / USGS</span></div>
+</body></html>

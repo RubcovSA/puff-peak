@@ -95,3 +95,12 @@ dialog>p{text-align:center;font-size:13px;margin-top:26px}
   .play{width:34px;font-size:19px}.art{max-height:22vw}.version{top:8px;left:8px}
 }
 @media(prefers-reduced-motion:reduce){canvas,.cart,.icon,.play{transition:none!important}}
+@media(min-width:741px),(orientation:landscape){
+  #library{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cart{grid-column:span 2}
+  .race{grid-column:span 3}
+  .art{aspect-ratio:1.66}
+  .race .art{aspect-ratio:1.82}
+  .caption{padding-block:15px}
+  main{padding-top:max(env(safe-area-inset-top),3.5vh)}
+}
