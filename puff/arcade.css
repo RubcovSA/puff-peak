@@ -20,9 +20,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .label h2,.version,.tag{font:700 13px Mono,monospace;text-transform:uppercase;letter-spacing:.12em;color:#c0bfcd}
 .line{flex:auto;height:1px;background:#34343d}
 .stripes{width:43px;height:12px;transform:skewX(-24deg);margin-right:3px;background:repeating-linear-gradient(90deg,#6d6e7d 0 6px,transparent 6px 9.3px)}
-#library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.3vw,30px)}
+#library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.3vw,30px)}
 .cart{display:block;overflow:hidden;border-radius:24px;text-decoration:none;background:var(--panel);border:1px solid var(--border);box-shadow:0 9px 22px #0002}
-.art{width:100%;position:relative;aspect-ratio:1.62;overflow:hidden;background:#232331}
+.art{width:100%;position:relative;aspect-ratio:1.28;overflow:hidden;background:#232331}
 canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform .32s}
 .version,.tag{background:#0d0d18d9;color:white;letter-spacing:.04em;font-size:12px;border:1px solid #ffffff38;border-radius:7px;padding:3px 9px}
 .version{position:absolute;top:17px;left:17px;line-height:1.4}
@@ -59,18 +59,29 @@ dialog>p{text-align:center;font-size:13px;margin-top:26px}
 .zones .open b{background:var(--accent);border:0}
 .zones span{margin-left:auto;font:700 12px Mono;color:var(--sub)}
 @media(max-width:740px) and (orientation:portrait){
-  main{max-width:560px;--pad:clamp(14px,5vw,26px);padding-top:max(3.8svh,env(safe-area-inset-top));padding-bottom:max(4svh,env(safe-area-inset-bottom))}
+  main{max-width:560px;--pad:clamp(14px,5vw,26px);padding-top:max(2.7svh,env(safe-area-inset-top));padding-bottom:max(2.7svh,env(safe-area-inset-bottom))}
   header{gap:8px}h1{font-size:clamp(21px,6.8vw,34px)}
   .icon{width:clamp(38px,10vw,45px);height:clamp(38px,10vw,45px);font-size:19px}
-  .label{margin:clamp(19px,4.3svh,40px) 0 clamp(13px,2.3svh,22px);gap:12px}.label h2{font-size:12px}
-  #library{grid-template-columns:1fr;gap:clamp(14px,2.5svh,22px)}
+  .label{margin:clamp(19px,3.1svh,40px) 0 clamp(13px,1.8svh,22px);gap:12px}.label h2{font-size:12px}
+  #library{grid-template-columns:1fr;gap:clamp(14px,1.9svh,22px)}
   .cart{border-radius:20px}
-  .art{aspect-ratio:auto;height:clamp(126px,calc(42svh - 133px),min(61vw,290px))}
+  .art{aspect-ratio:auto;height:clamp(97px,calc(26svh - 79px),min(51vw,245px))}
   .version{top:12px;left:12px;font-size:11px;padding:3px 8px}
-  .caption{padding:clamp(12px,1.9svh,19px) 5%}
-  .play{width:clamp(45px,6.6svh,59px);font-size:26px}
+  .caption{padding:clamp(9px,1.32svh,17px) 5%}
+  .play{width:clamp(42px,5.65svh,55px);font-size:26px}
   .best{font-size:14px;margin-top:5px}.best svg{width:15px;height:15px}
   h3{font-size:clamp(21px,6.5vw,28px)}
+}
+@media(orientation:portrait) and (max-height:700px){
+  main{padding-block:max(2.2svh,env(safe-area-inset-top)) max(2svh,env(safe-area-inset-bottom))}
+  .label{margin:14px 0 10px}
+  #library{gap:11px}
+  .art{height:clamp(92px,calc(30svh - 79px),131px)}
+  .caption{padding:7px 5%}h3{font-size:19px}.best{margin-top:2px;font-size:13px}
+  .play{width:39px;font-size:22px}.version{top:8px;left:8px}
+}
+@media(min-width:741px) and (max-width:895px){
+  .caption{padding:15px 13px}.play{width:45px;font-size:24px}h3{font-size:21px}
 }
 @media(orientation:landscape) and (max-height:555px){
   main{padding:14px max(5vw,env(safe-area-inset-left),env(safe-area-inset-right));max-width:960px}
@@ -78,5 +89,9 @@ dialog>p{text-align:center;font-size:13px;margin-top:26px}
   .label{margin:12px 0}.label h2{font-size:11px}
   .art{aspect-ratio:auto;height:clamp(106px,calc(100dvh - 195px),225px)}
   .cart{border-radius:17px}.caption{padding:11px 15px}h3{font-size:21px}.best{font-size:14px;margin-top:4px}.play{width:42px;font-size:22px}
+}
+@media(orientation:landscape) and (max-width:740px){
+  #library{gap:10px}.caption{padding:10px}h3{font-size:clamp(15px,2.8vw,20px)}.best{font-size:12px}
+  .play{width:34px;font-size:19px}.art{max-height:22vw}.version{top:8px;left:8px}
 }
 @media(prefers-reduced-motion:reduce){canvas,.cart,.icon,.play{transition:none!important}}

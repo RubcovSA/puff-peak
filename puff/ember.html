@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" id="ember">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only dark">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#100a0c">
+<meta name="description" content="Guide a winged forest spirit through the brambles and carry the fireflies home. A one-touch flight game in Pocket Arcade.">
+<title>Emberwake · Pocket Arcade</title>
+<link rel="icon" href="./alien.svg">
+<link rel="preload" href="./grove.webp" as="image">
+<link rel="preload" href="./bracken.webp" as="image">
+<link rel="preload" href="./woodland.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./ember.css">
+<script type="module" src="./ember.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M10 5l-7 7 7 7M4 12h17"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8.8Q19 12 16 15.2M19.2 5.7Q25 12 19.2 18.3"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9l6 6m-6 0 6-6"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4q0-1 1-.4l13 8q.6.4 0 .8l-13 8Q7 21 7 20Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="insect" viewBox="0 0 28 28" fill="currentColor" stroke="none"><circle cx="14" cy="17" r="5"/><path d="M12 11Q1 -5 1 5Q1 11 12 11M16 11Q27 -5 27 5Q27 11 16 11"/></symbol>
+  <symbol id="flourish" viewBox="0 0 300 30" fill="currentColor" stroke="none">
+    <path id="frond" d="M2 15Q100 13 135 15Q89 17 2 15 M136 14Q114 13 106 5Q123 5 136 14 M133 17Q121 23 111 21Q119 16 133 17 M129 6Q134 6 138 12Q132 12 129 6"/>
+    <use href="#frond" transform="translate(300 0) scale(-1 1)"/>
+    <path fill-rule="evenodd" d="M150 1Q151 11 160 15Q152 17 150 29Q148 17 140 15Q148 12 150 1M150 9L147 15L150 21L153 15Z"/>
+  </symbol>
+</svg>
+<main id="stage" data-mode="ready">
+  <canvas id="forest" aria-label="Emberwake. Hold to rise, release to glide. Avoid the red thorns and gather fireflies."></canvas>
+  <div class="shade"></div>
+  <section id="intro" aria-label="Start flight">
+    <div class="top">
+      <a class="back" href="../puff.html"><svg><use href="#back"/></svg>Arcade</a>
+      <button class="icon" id="audio" aria-label="Mute sound"><svg><use href="#sound"/></svg></button>
+    </div>
+    <h1>Emberwake<svg class="divider" aria-hidden="true"><use href="#flourish"/></svg></h1>
+    <button id="start" aria-label="Start flight">
+      <span class="round"><svg><use href="#play"/></svg></span>
+      <span id="instruction">Hold to rise</span>
+      <small>Release to glide</small>
+    </button>
+  </section>
+  <section id="hud" class="top" hidden>
+    <div id="power">
+      <svg><use href="#insect"/></svg><span id="charge"></span>
+      <span id="shield">Shield</span>
+    </div>
+    <div class="distance"><b id="score">0</b> m</div>
+    <button class="icon" id="pause" aria-label="Pause game"><svg><use href="#bars"/></svg></button>
+    <div class="trail"><i id="progress" style="transform:scaleX(0)"></i></div>
+    <div id="notice" aria-live="polite"></div>
+  </section>
+  <section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
+    <div id="place"></div>
+    <h2 id="heading">Paused</h2>
+    <svg class="divider" aria-hidden="true"><use href="#flourish"/></svg>
+    <div id="record"></div>
+    <p id="tip"></p>
+    <button id="again"><svg><use href="#play"/></svg><span>Resume</span></button>
+    <a class="back" href="../puff.html"><svg><use href="#back"/></svg>Arcade</a>
+  </section>
+</main>
+</body>
+</html>
